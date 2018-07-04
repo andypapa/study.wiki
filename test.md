@@ -73,6 +73,8 @@ openstack quota set --instance 5 --ram 2048 GT
 
 openstack project list (GT 프로젝트가 있는지 확인)
 
+openstack quota list —compute
+
 2)사용자
 
 -기본 프로젝트 : GT
@@ -163,13 +165,13 @@ export OS_IDENTITY_API_VERSION=3
 . ./keystonerc_user1 (User1으로 전환)
 
 internal 네트워크 생성(내부 네트워크 생성 및 설정)
-openstack network create --internal internal
+#openstack network create --internal internal
 
-openstack subnet create --dhcp --subnet-range 192.168.0.0/24 --network internal subint
+#openstack subnet create --dhcp --subnet-range 192.168.0.0/24 --network internal subint
 
-openstack network show internal
+#openstack network show internal
 
-openstack subnet show subint
+#openstack subnet show subint
 
 라우터 생성
 -이름 : router1
@@ -179,25 +181,25 @@ openstack subnet show subint
 -게이트웨이 : external
 
 라우터 생성
-openstack router create router1
+#openstack router create router1
 
-openstack router set --external-gateway external router1
+#openstack router set --external-gateway external router1
 
-openstack router show router1
+#openstack router show router1
 
-openstack router add subnet router1 subint
+#openstack router add subnet router1 subint
 
-openstack router show router1
+#openstack router show router1
 
-openstack subnet list
+#openstack subnet list
 
-router1 Ping 확인(openstack router list에서 ID 확인해서 qrouter-(ID 넣음) ping 172.25.0.2)
+#router1 Ping 확인(openstack router list에서 ID 확인해서 qrouter-(ID 넣음) ping 172.25.0.2)
 
-ip netns exec qrouter-(라우터ID) ping 172.25.0.2
+#ip netns exec qrouter-(라우터ID) ping 172.25.0.2
 
-openstack router show router1
+#openstack router show router1
 
-openstack router list (router1)
+#openstack router list (router1)
 
 4)유동 IP 생성
 
